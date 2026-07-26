@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Frequência - Projeto de Estágio</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        h1 { margin-bottom: 5px; color: #0f172a; }
+        p.subtitle { color: #64748b; margin-top: 0; }
+
+        .card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .date-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        textarea { resize: vertical; min-height: 70px; }
+
+        .custom-field-container {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-secondary { background: #e2e8f0; color: #334155; }
+        .btn-secondary:hover { background: #cbd5e1; }
+        .btn-success { background: #16a34a; color: white; }
+        .btn-success:hover { background: #15803d; }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+        }
+
+        th { background: #f8fafc; font-weight: 600; }
+
+        .badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Controle de Frequência do Estágio</h1>
+        <p class="subtitle">Gestão de Bolsistas e Atividades nas Escolas Públicas</p>
+    </header>
+
+    <!-- Formulário de Registro -->
+    <div class="card">
+        <h2>Novo Registro de Frequência</h2>
+        <form id="attendanceForm">
+            <div class="grid">
+                <div class="form-group">
+                    <label for="school">Escola Pública *</label>
+                    <select id="school" required>
+                        <option value="">Selecione a Escola</option>
+                        <option value="Colégio Estadual da Polícia Militar Anisio Teixeira">Escola A</option>
+                        <option value="Escola Estadual de Tempo Integral Ruy Barbosa">Escola B</option>
+                        <option value="Complexo Integrado de Educação Chico Mendes">Escola C</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentName">Nome do Aluno/Bolsista *</label>
+                    <input type="text" id="studentName" required placeholder="Digite o nome completo">
+                </div>
+
+                <!-- Campo de Seleção de Data (Dia, Mês e Ano) -->
+                <div class="form-group">
+                    <label>Data *</label>
+                    <div class="date-group">
+                        <select id="day" required>
+                            <option value="">Dia</option>
+                        </select>
+                        <select id="month" required>
+                            <option value="">Mês</option>
+                            <option value="01">Janeiro</option>
+                            <option value="02">Fevereiro</option>
+                            <option value="03">Março</option>
+                            <option value="04">Abril</option>
+                            <option value="05">Maio</option>
+                            <option value="06">Junho</option>
+                            <option value="07">Julho</option>
+                            <option value="08">Agosto</option>
+                            <option value="09">Setembro</option>
+                            <option value="10">Outubro</option>
+                            <option value="11">Novembro</option>
+                            <option value="12">Dezembro</option>
+                        </select>
+                        <select id="year" required>
+                            <option value="">Ano</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="weekDay">Dia da Semana *</label>
+                    <select id="weekDay" required>
+                        <option value="Segunda-feira">Segunda-feira</option>
+                        <option value="Terça-feira">Terça-feira</option>
+                        <option value="Quarta-feira">Quarta-feira</option>
+                        <option value="Quinta-feira">Quinta-feira</option>
+                        <option value="Sexta-feira">Sexta-feira</option>
+                        <option value="Sábado">Sábado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="entryTime">Horário de Entrada *</label>
+                    <input type="time" id="entryTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="exitTime">Horário de Saída *</label>
+                    <input type="time" id="exitTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="activityType">Tipo de Atividade *</label>
+                    <select id="activityType" required>
+                        <option value="">Selecione a Atividade</option>
+                        <option value="Regência">Regência</option>
+                        <option value="Observação de aulas">Observação de aulas</option>
+                        <option value="Falta">Falta</option>
+                        <option value="Coparticipação">Coparticipação</option>
+                    </select>
+                </div>
+
+                <!-- Área Dinâmica para Campos Personalizados das Especificidades -->
+                <div id="dynamicFieldsContainer" class="form-group full-width"></div>
+
+                <div class="form-group full-width">
+                    <label for="activityDetails">Detalhamento da Atividade / Observações</label>
+                    <textarea id="activityDetails" placeholder="Descreva brevemente as ações desenvolvidas ou justificativa em caso de falta..."></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="supervisorVal">Validação do Professor Supervisor (Nome/Assinatura Digital) *</label>
+                    <input type="text" id="supervisorVal" required placeholder="Nome do Professor Supervisor responsável">
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn-primary">Salvar Frequência</button>
+                <button type="button" class="btn-secondary" onclick="addCustomField()">+ Adicionar Campo Específico</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Tabela e Exportação -->
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h2>Registros Salvos</h2>
+            <button class="btn-success" onclick="exportToCSV()">Exportar para Excel (CSV)</button>
+        </div>
+        
+        <div class="table-responsive">
+            <table id="recordsTable">
+                <thead>
+                    <tr>
+                        <th>Escola</th>
+                        <th>Aluno</th>
+                        <th>Data</th>
+                        <th>Dia</th>
+                        <th>Horários</th>
+                        <th>Atividade</th>
+                        <th>Supervisor</th>
+                        <th>Detalhamento / Extras</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Registros aparecerão aqui -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    let customFields = [];
+    let records = JSON.parse(localStorage.getItem('internshipRecords')) || [];
+
+    // Preenche automaticamente as opções de dias (1 a 31) e anos
+    function populateDateSelectors() {
+        const daySelect = document.getElementById('day');
+        const yearSelect = document.getElementById('year');
+
+        for (let i = 1; i <= 31; i++) {
+            const val = i < 10 ? '0' + i : i;
+            daySelect.innerHTML += `<option value="${val}">${val}</option>`;
+        }
+
+        const currentYear = new Date().getFullYear();
+        for (let i = currentYear; i >= currentYear - 2; i--) {
+            yearSelect.innerHTML += `<option value="${i}">${i}</option>`;
+        }
+    }
+
+    // Adiciona novos campos dinâmicos no formulário
+    function addCustomField() {
+        const fieldName = prompt("Qual o nome do novo campo específico? (ex: 'Turma Atendida', 'Conteúdo Abordado'):");
+        if (fieldName && fieldName.trim() !== "") {
+            const fieldId = 'custom_' + Date.now();
+            customFields.push({ id: fieldId, label: fieldName });
+
+            const container = document.getElementById('dynamicFieldsContainer');
+            const fieldDiv = document.createElement('div');
+            fieldDiv.className = 'form-group custom-field-container';
+            fieldDiv.innerHTML = `
+                <label for="${fieldId}">${fieldName} (Específico)</label>
+                <input type="text" id="${fieldId}" placeholder="Informe ${fieldName.toLowerCase()}">
+            `;
+            container.appendChild(fieldDiv);
+        }
+    }
+
+    // Salva a frequência
+    document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const day = document.getElementById('day').value;
+        const month = document.getElementById('month').value;
+        const year = document.getElementById('year').value;
+        const fullDate = `${day}/${month}/${year}`;
+
+        // Captura campos fixos
+        const record = {
+            school: document.getElementById('school').value,
+            studentName: document.getElementById('studentName').value,
+            date: fullDate,
+            weekDay: document.getElementById('weekDay').value,
+            entryTime: document.getElementById('entryTime').value,
+            exitTime: document.getElementById('exitTime').value,
+            activityType: document.getElementById('activityType').value,
+            activityDetails: document.getElementById('activityDetails').value,
+            supervisorVal: document.getElementById('supervisorVal').value,
+            extras: {}
+        };
+
+        // Captura campos dinâmicos ativos
+        customFields.forEach(field => {
+            const input = document.getElementById(field.id);
+            if (input && input.value) {
+                record.extras[field.label] = input.value;
+            }
+        });
+
+        records.push(record);
+        localStorage.setItem('internshipRecords', JSON.stringify(records));
+        
+        renderTable();
+        this.reset();
+        document.getElementById('dynamicFieldsContainer').innerHTML = '';
+        customFields = [];
+        alert('Frequência salva com sucesso!');
+    });
+
+    // Renderiza a tabela na tela
+    function renderTable() {
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+
+        records.forEach((r) => {
+            const tr = document.createElement('tr');
+            
+            let extraText = '';
+            if (r.activityDetails) {
+                extraText += `<strong>Obs:</strong> ${r.activityDetails}<br>`;
+            }
+            
+            extraText += Object.entries(r.extras || {})
+                .map(([k, v]) => `<strong>${k}:</strong> ${v}`)
+                .join('<br>');
+
+            tr.innerHTML = `
+                <td><span class="badge">${r.school}</span></td>
+                <td>${r.studentName}</td>
+                <td>${r.date}</td>
+                <td>${r.weekDay}</td>
+                <td>${r.entryTime} às ${r.exitTime}</td>
+                <td><strong>${r.activityType}</strong></td>
+                <td>${r.supervisorVal}</td>
+                <td>${extraText || '-'}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    // Exporta para CSV compatível com Excel
+    function exportToCSV() {
+        if (records.length === 0) {
+            alert('Não há registros para exportar.');
+            return;
+        }
+
+        let csv = 'Escola;Aluno;Data;Dia da Semana;Entrada;Saida;Tipo de Atividade;Supervisor;Detalhamento/Extras\n';
+
+        records.forEach(r => {
+            let extrasStr = r.activityDetails ? `Obs: ${r.activityDetails} | ` : '';
+            extrasStr += Object.entries(r.extras || {})
+                .map(([k, v]) => `${k}: ${v}`)
+                .join(' | ');
+
+            const row = [
+                `"${r.school}"`,
+                `"${r.studentName}"`,
+                `"${r.date}"`,
+                `"${r.weekDay}"`,
+                `"${r.entryTime}"`,
+                `"${r.exitTime}"`,
+                `"${r.activityType}"`,
+                `"${r.supervisorVal}"`,
+                `"${extrasStr.replace(/"/g, '""')}"`
+            ];
+            csv += row.join(';') + '\n';
+        });
+
+        const blob = new Blob(["\ufeff" + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `frequencia_estagio_${new Date().toISOString().slice(0,10)}.csv`;
+        a.click();
+    }
+
+    // Inicialização
+    populateDateSelectors();
+    renderTable();
+</script>
+
+</body>
+</html>
